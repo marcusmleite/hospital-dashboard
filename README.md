@@ -393,7 +393,7 @@ WHERE a.DischargedAt IS NULL;
 
 ## 📄 Licença
 
-Projeto educacional da FIAP. Uso livre para fins didáticos.
+Uso livre para fins didáticos.
 
 ---
 
