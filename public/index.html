@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hospital Dashboard (Mock)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">H+</div>
+      <div>
+        <div class="title">Hospital Dashboard</div>
+        <div class="subtitle">Simulação com dados mockados (HTML/CSS/JS)</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label>
+        Período
+        <select id="periodSelect">
+          <option value="7">7 dias</option>
+          <option value="14">14 dias</option>
+          <option value="30" selected>30 dias</option>
+        </select>
+      </label>
+
+      <label>
+        Unidade
+        <select id="unitSelect">
+          <option value="Geral" selected>Geral</option>
+          <option value="Pronto Socorro">Pronto Socorro</option>
+          <option value="UTI">UTI</option>
+          <option value="Enfermaria">Enfermaria</option>
+        </select>
+      </label>
+
+      <button id="refreshBtn" class="btn">Atualizar</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpis">
+      <div class="card">
+        <div class="kpi-label">Ocupação</div>
+        <div class="kpi-value" id="kpiOccupancy">—</div>
+        <div class="kpi-foot" id="kpiOccupancyFoot">—</div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-label">Leitos disponíveis</div>
+        <div class="kpi-value" id="kpiBeds">—</div>
+        <div class="kpi-foot" id="kpiBedsFoot">—</div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-label">Pacientes/dia</div>
+        <div class="kpi-value" id="kpiPatientsDay">—</div>
+        <div class="kpi-foot" id="kpiPatientsDayFoot">—</div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-label">Tempo médio de espera</div>
+        <div class="kpi-value" id="kpiWait">—</div>
+        <div class="kpi-foot" id="kpiWaitFoot">—</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card span-7">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Atendimentos por dia</div>
+            <div class="card-sub" id="chartSub">—</div>
+          </div>
+          <div class="pill" id="statusPill">—</div>
+        </div>
+
+        <!-- canvas sem width/height fixos: responsivo via CSS + JS -->
+        <canvas id="visitsChart" aria-label="Gráfico de atendimentos"></canvas>
+
+        <div class="legend">
+          <div class="legend-item">
+            <span class="dot dot-a"></span> Atendimentos
+          </div>
+          <div class="legend-item">
+            <span class="dot dot-b"></span> Internações
+          </div>
+        </div>
+      </div>
+
+      <div class="card span-5">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Alertas operacionais</div>
+            <div class="card-sub">Regras simples (mock)</div>
+          </div>
+        </div>
+
+        <ul class="alerts" id="alertsList"></ul>
+
+        <div class="mini">
+          <div class="mini-row">
+            <div class="mini-label">SLA triagem (<= 15 min)</div>
+            <div class="mini-value" id="slaTriage">—</div>
+          </div>
+          <div class="mini-row">
+            <div class="mini-label">SLA exames (<= 60 min)</div>
+            <div class="mini-value" id="slaLabs">—</div>
+          </div>
+          <div class="mini-row">
+            <div class="mini-label">Reinternação (30 dias)</div>
+            <div class="mini-value" id="readmission">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card span-12">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Atendimentos recentes</div>
+            <div class="card-sub">Exemplo de “linha a linha” que poderia vir de um serviço</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Data/Hora</th>
+                <th>Unidade</th>
+                <th>Tipo</th>
+                <th>Prioridade</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recentTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>Versão demo • Front-end estático • Ideal para Azure Web App / ACI</div>
+      <div id="lastUpdated">—</div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
